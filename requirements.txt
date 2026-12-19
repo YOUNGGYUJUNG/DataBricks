@@ -1,0 +1,25 @@
+# Databricks
+databricks-connect==17.3.*
+databricks-sdk
+
+# Data Processing
+pandas
+numpy
+pyarrow
+
+# Notebook
+ipykernel
+
+# Sample Data
+Faker
+
+# Visualization
+matplotlib
+seaborn
+
+# Testing
+pytest
+
+# Utilities
+python-dotenv
+requests
