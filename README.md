@@ -1,8 +1,8 @@
 # Databricks Data Engineer Professional 실습
 
-**1일차 약 45% 진행 · 다음 실습은 STEP 4, 과제 7 스키마 생성**
+**2026-12-21 · 1일차 약 95% 진행 · 이론 평가 5/5 (100점)**
 
-마지막 실습은 2026-12-16, 기록 정리는 2026-12-19에 했다. 진행률은 환경 구축을 포함한 1일차 예상 소요 시간 기준이다.
+**다음 실습은 주문 Delta 테이블 생성**이다. 주문 JSON을 읽어 `workspace.bronze.orders`로 저장하고 테이블 상세 정보와 PySpark 조회 결과 8건을 확인한다. 예상 잔여 시간은 10~15분이다. 진행률은 1일차 예상 소요 시간 기준이다.
 
 [날짜별 학습 기록](docs/study-log.md) · [연결 테스트](notebooks/01_basic/01_connection_test.py) · [거래 데이터 검증](notebooks/01_basic/02_catalog_schema.py)
 
@@ -11,8 +11,12 @@
 | 완료 | Serverless 원격 Spark 연결, Unity Catalog 탐색, 테이블 구조 조회 |
 | 완료 | 판매 거래 5건 계산 검증, 전체 거래 중 비교 가능한 금액 불일치 0건 확인 |
 | 복습 | 과제 6에서 NULL 검사와 금액 불일치 조건을 결합해 재실행 |
-| 다음 | workspace에 bronze, silver, gold 스키마를 생성하고 목록 확인 |
-| 이후 | Volume 생성 → 합성 CSV·JSON 업로드 → 첫 Delta 테이블 → SQL·PySpark 조회 → 코드 리뷰 및 예상 문제 |
+| 완료 | [스키마 3개 생성](notebooks/01_basic/03_create_schema.py) 및 [관리형 볼륨 생성](notebooks/01_basic/04_create_volume.py) |
+| 완료 | 원본 파일 4개 업로드 및 내용 검증, [회원 CSV와 주문·결제 JSON 읽기](notebooks/01_basic/05_read_files.py) |
+| 완료 | [회원 Delta 테이블 생성 및 SQL 조회](notebooks/01_basic/06_create_delta_table.py) · 관리형 Delta, 원본 5건 일치 |
+| 다음 | 주문 Delta 테이블 생성 및 검증 후 2일차 DataFrame 수업 |
+
+다른 PC에서 같은 워크스페이스를 사용한다면 기존 볼륨 `/Volumes/workspace/bronze/raw_files/`에서 `orders.json`을 읽어 이어간다. 원본 데이터 파일은 저장소에 포함하지 않는다. 회원 테이블은 다시 만들 필요가 없다.
 
 ## 다른 Windows PC에서 이어가기
 
