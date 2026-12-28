@@ -2,6 +2,24 @@
 
 [현재 진도와 설치 안내](../README.md)
 
+## 2026-12-28 · 2일차 추가 심화 복습 (진행 중)
+
+Study Kit S01, M03, M04, M05, A02를 기반으로 진행했다. 기초 실습과 별도로 심화 학습을 기록한다.
+
+| 항목 | 상태 |
+|---|---|
+| Lazy Evaluation 및 Narrow/Wide Transformation | 이론 설명 완료 |
+| Broadcast Hash Join vs Sort-Merge Join | 개념, 선택 기준과 `explain()` 예제 설명 완료; 비교 실행 결과 미확인 |
+| AQE | 런타임 Join 전략 변경, Shuffle 파티션 병합, Skew Join 분할 설명 완료 |
+| Data Skew 및 Spark UI 병목 | 특정 키 집중, Task 지연·Spill·Shuffle 구분 및 Broadcast/AQE/Salting 설명 완료 |
+| AQE 시나리오 문제 | 출제 완료, 사용자 답안 대기 |
+| Window Frame (ROWS vs RANGE) | 다음 학습 예정 |
+| Professional 시나리오 평가 | 미실시 |
+
+학습 방식: 하루 순수 학습 150분(이론 50, 대표 실습 40, 문제 40, 오답 15, 기록 5분). 교재 중심으로 개념별 설명, 함수 문법·코드 예제·예상 결과 후 응용 과제를 진행하며 미실행 실습은 완료 처리하지 않는다. 추가 복습 시간은 아직 확인되지 않았다.
+
+다음 세션: AQE 시나리오 문제 확인 후 Window Frame 비교 및 심화 평가, 이후 3일차로 진행한다.
+
 ## 2026-12-28 월요일 · 2일차 DataFrame 및 Silver 정제 완료
 
 **실습 8개 영역 완료 · 이론 평가 5/7 (71.4%)**. 사용자 실행 결과를 기준으로 검증했다. 1일차 주문 Delta 생성 완료를 사용자에게 확인했으며, Bronze 주문 8건 및 회원 5건 조회에도 성공했다.

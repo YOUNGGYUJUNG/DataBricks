@@ -2,7 +2,7 @@
 
 **2026-12-28 · 1일차 및 2일차 실습 완료 · 2일차 이론 평가 5/7 (71.4%)**
 
-**다음 실습은 3일차 Delta Lake 심화**이다. MERGE, SCD Type 1/2, Time Travel 및 CDF를 학습한다. 이론 평가 오답인 Lazy Evaluation과 저장 모드(`error` / `ignore`)를 먼저 복습한다. 시험 예정일은 2027-01-09이다.
+**현재 2일차 심화 복습 중:** Lazy Evaluation, Narrow/Wide Transformation, Broadcast/Sort-Merge Join, AQE, Shuffle, Data Skew를 학습했다. 다음은 Window Frame(`ROWS` vs `RANGE`) 및 Professional 시나리오 평가이다. AQE 문제는 아직 응답하지 않았으며 Join 비교 실행 결과도 미확인이다. 이후 3일차 Delta Lake 심화(MERGE, SCD Type 1/2, Time Travel, CDF 등)로 진행한다. 시험 예정일은 2027-01-09이다.
 
 ## 학습 기준 (2026-12-28 확정)
 
