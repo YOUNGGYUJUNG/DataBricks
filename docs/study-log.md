@@ -2,6 +2,56 @@
 
 [현재 진도와 설치 안내](../README.md)
 
+## 2026-12-28 월요일 · 2일차 DataFrame 및 Silver 정제 완료
+
+**실습 8개 영역 완료 · 이론 평가 5/7 (71.4%)**. 사용자 실행 결과를 기준으로 검증했다. 1일차 주문 Delta 생성 완료를 사용자에게 확인했으며, Bronze 주문 8건 및 회원 5건 조회에도 성공했다.
+
+**학습 시간(추정): 약 4시간 14분.** Git 동기화 및 자료 검토부터 포함해 10:25~17:14(6시간 49분)를 기준으로, 사용자가 지정한 휴식 11:35~12:40(1시간 5분)과 추가 휴식 약 1시간 30분을 제외했다. 2일차 코딩 실습 시작 부근인 10:47부터 계산하면 약 3시간 52분이다.
+
+| 실습 | 확인한 결과 |
+|---|---|
+| DataFrame 조회·기본 변환 | 주문 8건, 10,000원 이상 5건, 10% 할인 금액·결제 금액 검증 |
+| 데이터 타입·NULL | Date, Decimal(12,2), 연·월·일 추출, isNotNull/fillna/coalesce 검증 |
+| 배열 처리 | explode 및 Struct 내부 필드 추출, 주문 8건 → 상품 행 12건 |
+| 집계 | 5개 상품별 수량·주문 건수와 내림차순 정렬 확인 |
+| Join | Inner Join 8건, Left Anti Join 미주문 회원 1명, Left Join 회원별 합계 5건 |
+| Broadcast Join | 초기 Physical Plan의 PhotonBroadcastHashJoin, BuildRight, EXECUTOR_BROADCAST 및 AQE 확인 (최종 실행 계획 아님) |
+| Window·중복 제거 | 최신 주문 4건, LAG, 회원별 구매액·비중, 중복 이력 6건 → 최신 3건 |
+| Silver Delta | workspace.silver.orders_clean 생성 및 저장 데이터 검증: 8건, 총 90,400원, 할인 9,040원, 최종 81,360원 |
+
+### 이론 평가 오답
+
+- 1번: C → B. Transformation은 실행 계획을 구성하는 지연 평가 방식이며, Driver에서만 처리되는 것이 아니다. Action을 호출하면 필요한 데이터 연산이 실행된다.
+- 7번: C → D. `error`는 기존 테이블 존재 시 실패하고 `ignore`는 쓰기를 생략한다. 재실행 시 `append` 중복 적재 및 `overwrite` 덮어쓰기에 유의한다.
+- 추가 복습: Window의 기본 누적 집계 범위와 전체 파티션 합계 차이, 별칭 적용 후 컬럼 참조, 조건식 괄호 및 Column과 문자열 인자의 구분.
+
+### 다음 학습
+
+3일차 Delta Lake 심화: MERGE, SCD Type 1/2, Time Travel, Change Data Feed. 시험 예정일 2027-01-09. 실습 전 두 오답 복습.
+
+### 교재 기준 확정
+
+사용자가 지정한 [Databricks_DE_Professional_2026_Study_Kit](../study-kit/README.md)(18개 Markdown 파일)을 주교재로 확정했다. 원본 자료는 `study-kit/`에 복사했고 18개 파일 모두 원본과 SHA-256 해시가 일치함을 확인했다. M00~M06, S01~S06 및 A01~A03의 목차와 32개 토픽 체크리스트를 기준으로 남은 일정을 조정한다. 2일차 평가 5/7은 기초 실습 확인 점수이며 Professional 실전 예상 성적으로 해석하지 않는다. 이후에는 교재의 심화 이론, 운영 시나리오 및 함정 패턴을 우선 평가한다.
+
+### 시험일까지 압축 일정 (예정)
+
+평일 순수 학습 2시간 30분, 1월 1일 및 주말 각 1시간 30분. 시험 전 남은 학습 시간은 24시간 30분이며, 대표 실습 위주로 진행하고 이론과 문제 풀이를 우선한다.
+
+| 날짜 | 교재 및 주요 범위 | 시간 |
+|---|---|---|
+| 12/29 | M03: MERGE, SCD, VARIANT, Expectations/Quarantine, ai_query, Metric Views, Delta 변경 이력 | 2시간 30분 |
+| 12/30 | M01: Streaming, Watermark, Checkpoint, foreachBatch, UDF, AUTO CDC, 테스트 | 2시간 30분 |
+| 12/31 | M02/S04: Auto Loader, 스키마 진화, Lakeflow Connect DB CDC | 2시간 30분 |
+| 1/1 | S03: Iceberg, UniForm, 외부 엔진 읽기/쓰기 구분 | 1시간 30분 |
+| 1/2 | S05/S06: Delta Sharing, Clean Rooms, Lakehouse Federation | 1시간 30분 |
+| 1/3 | M06: Unity Catalog, ABAC, Governed Tags, PII, 물리 삭제 | 1시간 30분 |
+| 1/4 | M04: Liquid Clustering, Predictive Optimization, CDF, 캐싱 및 Query Profile | 2시간 30분 |
+| 1/5 | M05/S02: System Tables, Spark UI, Lakeflow Jobs, DABs, CI/CD, 의존성 관리 | 2시간 30분 |
+| 1/6 | 모의고사 1회 120분 및 오답 분류 30분 | 2시간 30분 |
+| 1/7 | A01/A02/A03: 취약 영역, 한국어 용어, 32개 토픽 점검 및 오답 | 2시간 30분 |
+| 1/8 | 모의고사 2회 120분 및 최종 복습 30분 | 2시간 30분 |
+| 1/9 | Professional 시험 응시 | — |
+
 ## 2026-12-21 월요일 · 1일차 과제 7~14
 
 **이론 평가 5/5** · ACID, Parquet 읽기 최적화, Delta 버전별 파일 상태, 스키마 변경, 외부 테이블을 평가했다. 필터 조건을 리더에 전달하는 과정과 통계로 행 그룹을 건너뛰는 과정을 구분했다.

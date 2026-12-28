@@ -1,8 +1,17 @@
 # Databricks Data Engineer Professional 실습
 
-**2026-12-21 · 1일차 약 95% 진행 · 이론 평가 5/5 (100점)**
+**2026-12-28 · 1일차 및 2일차 실습 완료 · 2일차 이론 평가 5/7 (71.4%)**
 
-**다음 실습은 주문 Delta 테이블 생성**이다. 주문 JSON을 읽어 `workspace.bronze.orders`로 저장하고 테이블 상세 정보와 PySpark 조회 결과 8건을 확인한다. 예상 잔여 시간은 10~15분이다. 진행률은 1일차 예상 소요 시간 기준이다.
+**다음 실습은 3일차 Delta Lake 심화**이다. MERGE, SCD Type 1/2, Time Travel 및 CDF를 학습한다. 이론 평가 오답인 Lazy Evaluation과 저장 모드(`error` / `ignore`)를 먼저 복습한다. 시험 예정일은 2027-01-09이다.
+
+## 학습 기준 (2026-12-28 확정)
+
+사용자가 합격 사례에 활용되었다고 확인한 [Databricks_DE_Professional_2026_Study_Kit](study-kit/README.md)을 주교재로 사용한다. 원본 Markdown 자료 18개는 저장소의 `study-kit/`에 함께 보관한다. M00~M06, S01~S06, A01~A03의 실제 목차와 32개 최종 점검 항목을 기준으로 학습 및 평가 범위를 관리한다. 공식 문서는 교재의 최신 기능 및 기술적 오류를 확인할 때 보조 자료로 사용한다.
+
+- 수업 전 해당 모듈의 이론과 실전 예제를 읽고, 함수별 문법·실행 예제·예상 결과를 먼저 설명한다.
+- 이미 확인한 기초 실습은 반복하지 않고 교재에서 아직 학습하지 않은 심화 항목을 우선한다.
+- 평가는 A02의 함정 유형과 A03의 시나리오 문제 수준을 참고해 새 문제를 구성한다. 단순 문법 확인 점수와 Professional 시험 대비 점수를 구분한다.
+- 2일차 실습 완료는 해당 교재의 M03 전체 학습 완료를 의미하지 않는다. 이후 M03의 VARIANT, Quarantine, SCD, Metric Views 등 미학습 항목을 별도로 관리한다.
 
 [날짜별 학습 기록](docs/study-log.md) · [연결 테스트](notebooks/01_basic/01_connection_test.py) · [거래 데이터 검증](notebooks/01_basic/02_catalog_schema.py)
 
@@ -14,9 +23,14 @@
 | 완료 | [스키마 3개 생성](notebooks/01_basic/03_create_schema.py) 및 [관리형 볼륨 생성](notebooks/01_basic/04_create_volume.py) |
 | 완료 | 원본 파일 4개 업로드 및 내용 검증, [회원 CSV와 주문·결제 JSON 읽기](notebooks/01_basic/05_read_files.py) |
 | 완료 | [회원 Delta 테이블 생성 및 SQL 조회](notebooks/01_basic/06_create_delta_table.py) · 관리형 Delta, 원본 5건 일치 |
-| 다음 | 주문 Delta 테이블 생성 및 검증 후 2일차 DataFrame 수업 |
+| 완료 | 주문 Delta 테이블 `workspace.bronze.orders` 조회 성공, 원본 8건 확인 |
+| 완료 | [DataFrame 기본·NULL·배열 정제](notebooks/02_dataframe/01_dataframe_basic.py) |
+| 완료 | [상품별 집계](notebooks/02_dataframe/02_aggregation.py) · 12개 주문 상품 행, 5개 상품 |
+| 완료 | [Join 및 Broadcast Join](notebooks/02_dataframe/03_join.py) · `PhotonBroadcastHashJoin` 초기 계획 확인 |
+| 완료 | [Window 및 중복 제거](notebooks/02_dataframe/04_window.py) · 최신 주문, LAG, 회원별 합계·비중 |
+| 완료 | [Silver Delta 테이블 생성 및 검증](notebooks/02_dataframe/05_silver_table.py) · 8건, 원금 90,400원, 할인 9,040원, 결제 81,360원 |
 
-다른 PC에서 같은 워크스페이스를 사용한다면 기존 볼륨 `/Volumes/workspace/bronze/raw_files/`에서 `orders.json`을 읽어 이어간다. 원본 데이터 파일은 저장소에 포함하지 않는다. 회원 테이블은 다시 만들 필요가 없다.
+다른 PC에서 같은 워크스페이스를 사용한다면 기존 `workspace.bronze.members`, `workspace.bronze.orders`, `workspace.silver.orders_clean` 테이블을 활용한다. 원본 데이터 파일은 저장소에 포함하지 않는다. Silver 테이블 생성 코드를 재실행하기 전 저장 모드를 확인한다.
 
 ## 다른 Windows PC에서 이어가기
 
@@ -34,3 +48,5 @@ databricks auth login --profile STUDY
 로그인 안내에 본인의 워크스페이스 URL을 입력하고 브라우저 인증을 마친다. 테스트에서 ID 1~10과 마지막 줄의 `Databricks Connection Success`를 확인한다. 출력에 계정 정보가 포함될 수 있으므로 원본 로그는 공유하지 않는다.
 
 VS Code에서 프로젝트 폴더를 열고 `Python: Select Interpreter`로 프로젝트의 `.venv`를 선택한다. SQLTools는 선택 사항이다. 이미 복제한 PC에서는 프로젝트 폴더에서 `git pull --ff-only`로 최신 기록을 받는다.
+
+다른 PC에서는 저장소의 `README.md`, `docs/study-log.md`, `study-kit/README.md`를 순서대로 읽고 다음 학습을 진행한다. Study Kit를 별도로 다운로드할 필요가 없다.
