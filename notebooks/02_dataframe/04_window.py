@@ -100,3 +100,22 @@ dup_window = (
         .drop("No")
         .show()
 )
+
+# 회원별 누적 주문 금액
+# - member_id 기준 그룹 지정
+# - order_date 오름차순 정렬
+# - 첫 번째 행부터 현재 행까지 합산
+# - running_total 컬럼 생성
+stack_window=(
+    Window
+    .partitionBy("member_id")
+    .orderBy(F.col("order_date").desc())
+    .rowsBetween(Window.unboundedPreceding, Window.currentRow)
+)
+(
+    orders_df
+        .withColumn(
+            "running_total",
+            F.sum("total_amount").over(stack_window)
+        ).show()
+)

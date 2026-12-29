@@ -45,3 +45,17 @@ joined_df = orders_df.join(
 )
 
 joined_df.explain()
+
+print("=== Broadcast Join ===")
+
+orders_df.join(
+    F.broadcast(members_df),
+    on="member_id"
+).explain()
+
+print("=== Merge Join Hint ===")
+
+orders_df.hint("merge").join(
+    members_df,
+    on="member_id"
+).explain()

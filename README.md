@@ -1,8 +1,8 @@
 # Databricks Data Engineer Professional 실습
 
-**2026-12-28 · 1일차 및 2일차 실습 완료 · 2일차 이론 평가 5/7 (71.4%)**
+**2026-12-29 · 1~3일차 학습 완료 · 3일차 최종 평가 8/8 (100%)**
 
-**현재 2일차 심화 복습 중:** Lazy Evaluation, Narrow/Wide Transformation, Broadcast/Sort-Merge Join, AQE, Shuffle, Data Skew를 학습했다. 다음은 Window Frame(`ROWS` vs `RANGE`) 및 Professional 시나리오 평가이다. AQE 문제는 아직 응답하지 않았으며 Join 비교 실행 결과도 미확인이다. 이후 3일차 Delta Lake 심화(MERGE, SCD Type 1/2, Time Travel, CDF 등)로 진행한다. 시험 예정일은 2027-01-09이다.
+**다음은 4일차 Structured Streaming (12/30, Study Kit M01):** Micro-batch, Checkpoint, Output Mode, Watermark, 상태 관리, foreachBatch, UDF, AUTO CDC 및 테스트. 3일차 MERGE, SCD Type 1/2, Time Travel, RESTORE, VACUUM DRY RUN, CDF, VARIANT 실습을 확인했다. Expectations/Quarantine, ai_query, Metric Views는 이론·예제 중심으로 완료했다. 시험 예정일은 2027-01-09이다.
 
 ## 학습 기준 (2026-12-28 확정)
 
@@ -11,7 +11,7 @@
 - 수업 전 해당 모듈의 이론과 실전 예제를 읽고, 함수별 문법·실행 예제·예상 결과를 먼저 설명한다.
 - 이미 확인한 기초 실습은 반복하지 않고 교재에서 아직 학습하지 않은 심화 항목을 우선한다.
 - 평가는 A02의 함정 유형과 A03의 시나리오 문제 수준을 참고해 새 문제를 구성한다. 단순 문법 확인 점수와 Professional 시험 대비 점수를 구분한다.
-- 2일차 실습 완료는 해당 교재의 M03 전체 학습 완료를 의미하지 않는다. 이후 M03의 VARIANT, Quarantine, SCD, Metric Views 등 미학습 항목을 별도로 관리한다.
+- 3일차에 M03의 VARIANT, Quarantine, SCD, Metric Views 등 계획 항목을 학습했다. 실행 검증 여부는 날짜별 학습 기록에서 구분한다.
 
 [날짜별 학습 기록](docs/study-log.md) · [연결 테스트](notebooks/01_basic/01_connection_test.py) · [거래 데이터 검증](notebooks/01_basic/02_catalog_schema.py)
 
@@ -29,6 +29,15 @@
 | 완료 | [Join 및 Broadcast Join](notebooks/02_dataframe/03_join.py) · `PhotonBroadcastHashJoin` 초기 계획 확인 |
 | 완료 | [Window 및 중복 제거](notebooks/02_dataframe/04_window.py) · 최신 주문, LAG, 회원별 합계·비중 |
 | 완료 | [Silver Delta 테이블 생성 및 검증](notebooks/02_dataframe/05_silver_table.py) · 8건, 원금 90,400원, 할인 9,040원, 결제 81,360원 |
+| 완료 | [Window Frame](notebooks/02_dataframe/04_window.py) · 회원별 내림차순 누적 금액 검증, ROWS/RANGE 이론 |
+| 완료 | [MERGE 및 멱등성](notebooks/03_delta/01_merge.py) · 3회 반복 4건/44,800원, 중복 정제 후 5건/59,900원 |
+| 완료 | [SCD Type 1](notebooks/03_delta/02_scd_type1.py) · 4건, 최신 정보 반영 |
+| 완료 | [SCD Type 2](notebooks/03_delta/03_scd_type2.py) · 5건, 현재 4건, 시점별 조회 |
+| 완료 | [Time Travel / RESTORE / VACUUM DRY RUN](notebooks/03_delta/04_time_travel.py) · 과거 버전 조회 및 복원 |
+| 완료 | [CDF](notebooks/03_delta/05_change_data_feed.py) · 변경 5행, 최신 변경 2행 |
+| 완료 | [VARIANT](notebooks/03_delta/06_variant.py) · JSON 구조 차이 및 누락 필드 조회 |
+
+3일차 스크립트는 실습용 테이블을 초기화하거나 변경한다. Time Travel/RESTORE 및 CDF의 버전 번호는 현재 학습 환경에 맞춰져 있으므로 다른 워크스페이스에서는 `DESCRIBE HISTORY`로 확인 후 조정한다. Join 힌트 비교 코드의 실행 결과는 아직 확인하지 않았다.
 
 다른 PC에서 같은 워크스페이스를 사용한다면 기존 `workspace.bronze.members`, `workspace.bronze.orders`, `workspace.silver.orders_clean` 테이블을 활용한다. 원본 데이터 파일은 저장소에 포함하지 않는다. Silver 테이블 생성 코드를 재실행하기 전 저장 모드를 확인한다.
 

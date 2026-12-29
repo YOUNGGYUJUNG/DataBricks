@@ -2,6 +2,41 @@
 
 [현재 진도와 설치 안내](../README.md)
 
+## 2026-12-29 화요일 · 2일차 복습 및 3일차 Delta Lake 심화 완료
+
+**3일차 계획 학습 완료 · 최종 평가 8/8 (100%)**. 학습용 문제이며 실제 시험 점수로 해석하지 않는다. 순수 학습 시간은 확인되지 않았다.
+
+### 2일차 복습 및 심화 평가
+
+- 복습 평가 5/7: Lazy Evaluation(캐시 미적용 시 반복 Action) 및 Broadcast 대상(작은 테이블) 오답.
+- 심화 평가 3/5: AQE, Salting, Cache/Unpersist 정답; MERGE와 최근 N건 Window Frame(ROWS vs RANGE) 오답.
+- Window Frame: 회원별 날짜 내림차순 누적 금액 44,300/20,200/13,500/12,400원 확인. RANGE의 동일 정렬 값 그룹과 ROWS의 행 위치 차이 학습 및 예제 문제 정답. Join 힌트 비교 코드는 작성했으나 별도 실행 결과 미확인.
+
+### 3일차 실행 검증
+
+| 항목 | 결과 |
+|---|---|
+| MERGE / 멱등성 | 최초 4건/44,800원; 동일 MERGE 3회 반복 건수와 합계 유지 |
+| 중복 매칭 | DELTA_MULTIPLE_SOURCE_ROW_MATCHING_TARGET_ROW_IN_MERGE 확인. 최신 updated_at 행 선택 및 임시 뷰 등록 후 5건/59,900원 |
+| SCD Type 1 | 회원 1번 서울→부산 수정, 회원 4번 추가, 총 4건 |
+| SCD Type 2 | 총 5건/현재 4건/과거 1건. 3월 1일 3명(김민수 서울), 6월 1일과 7월 1일 각 4명(부산) |
+| Time Travel | 버전 8(3건), 9(3건·현재 2건), 11(5건) 확인 |
+| RESTORE / VACUUM | 버전 8로 복원 시 버전 12 RESTORE 확인; 버전 11로 재복원해 5건 유지. VACUUM 168시간 DRY RUN 결과 0건(물리 삭제 미실행) |
+| CDF | INSERT 2, UPDATE_PREIMAGE 1, UPDATE_POSTIMAGE 1, DELETE 1; SQL/PySpark 조회 일치. 최근 변경 2건(1001 update_postimage, 1002 delete) 확인 |
+| VARIANT | 서로 다른 JSON 구조 2건 조회, 누락 필드 NULL 확인 |
+
+### 이론 및 오답
+
+- SCD Type 3은 제한된 이전 값 저장, 전체 이력은 Type 2. 중간 문제 오답 후 최종 평가에서 원자성 관련 정답. SCD2 두 작업 방식은 원자적이지 않으며 단일 MERGE Staged Updates는 원리만 학습.
+- Expectations 기본 동작 / DROP ROW / FAIL UPDATE 및 Quarantine 구분; NULL 안전 비교 `<=>`, `CAST(NULL AS DATE)`, TBLPROPERTIES, 변경 이벤트 필터링·최신 행 선정 학습.
+- ai_query 및 Metric Views는 이론과 대표 예제만 학습. 실제 모델 호출, 파이프라인 배포, Metric View 실행 및 CDF→Silver MERGE 실습은 미실시.
+- 최종 평가: C, D, A, B, C, B, D, B (8/8). 2일차 심화의 MERGE 오답은 교정했으며 최근 N건은 ROWS, 값 범위는 RANGE로 계속 복습한다.
+
+### 재실행 주의 및 다음 진도
+
+- 3일차 코드의 실습용 테이블 초기화/RESTORE는 상태를 변경한다. 고정 버전 번호는 다른 환경에서 실제 이력을 조회해 조정한다. CDF 초기화 반복 시 새로운 버전이 생성되므로 읽기 범위도 확인한다.
+- 12/30 4일차 M01: Structured Streaming, Micro-batch, Checkpoint, Output Mode, Watermark, Stateful/Stateless, foreachBatch, UDF, AUTO CDC 및 테스트. 기존 하루 150분 기준으로 진행한다.
+
 ## 2026-12-28 · 2일차 추가 심화 복습 (진행 중)
 
 Study Kit S01, M03, M04, M05, A02를 기반으로 진행했다. 기초 실습과 별도로 심화 학습을 기록한다.
