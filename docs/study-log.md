@@ -2,6 +2,23 @@
 
 [현재 진도와 설치 안내](../README.md)
 
+## 2026-12-30~31 · 4일차 Structured Streaming (진행 중)
+
+Study Kit M01 기준. 당일 목표 순수 학습 150분, 계획 분량 기준 약 13% 진행. 실제 순수 학습시간은 미확인. 12/30 시작 후 12/31 이어서 학습했다.
+
+| 학습 항목 | 상태 |
+|---|---|
+| Batch vs Streaming | 완료: 일괄/증분 처리, read/readStream, write/writeStream 차이 |
+| Micro-batch | 완료: 신규 데이터를 작은 배치로 처리 |
+| Trigger | 완료: 기본값, processingTime, availableNow, once의 실행 및 종료 방식 비교 |
+| 쿼리 제어 | 완료: start(), stop(), awaitTermination()의 차이; processingTime/기본 Trigger는 신규 데이터가 없더라도 대기하며 자동 종료하지 않음 |
+| 증분 처리 | 개념 학습: Checkpoint의 처리 위치 기록, availableNow의 가용 데이터 처리 후 자동 종료 |
+| 확인 문제 | 2/2 정답: 1번 B(Structured Streaming + Checkpoint), 2번 C(availableNow) |
+| Checkpoint / Output Mode | 다음 학습 예정 |
+| Stateful / Watermark / foreachBatch / UDF / Lakeflow SDP / AUTO CDC / 의존성 / 테스트 | 미진행 |
+
+현재까지 설명 및 코드 예제 중심이며 스트리밍 쿼리 실행 실습은 미실시. 증분 처리의 장애 복구와 중복 방지는 다음 Checkpoint/foreachBatch 학습에서 구체화한다. 5일차 이후 일정은 아직 재조정하지 않았다.
+
 ## 2026-12-29 화요일 · 2일차 복습 및 3일차 Delta Lake 심화 완료
 
 **3일차 계획 학습 완료 · 최종 평가 8/8 (100%)**. 학습용 문제이며 실제 시험 점수로 해석하지 않는다. 순수 학습 시간은 확인되지 않았다.

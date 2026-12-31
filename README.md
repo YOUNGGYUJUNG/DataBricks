@@ -1,8 +1,8 @@
 # Databricks Data Engineer Professional 실습
 
-**2026-12-29 · 1~3일차 학습 완료 · 3일차 최종 평가 8/8 (100%)**
+**2026-12-31 · 1~3일차 학습 완료 · 4일차 진행 중 (약 13%) · 4일차 확인 문제 2/2**
 
-**다음은 4일차 Structured Streaming (12/30, Study Kit M01):** Micro-batch, Checkpoint, Output Mode, Watermark, 상태 관리, foreachBatch, UDF, AUTO CDC 및 테스트. 3일차 MERGE, SCD Type 1/2, Time Travel, RESTORE, VACUUM DRY RUN, CDF, VARIANT 실습을 확인했다. Expectations/Quarantine, ai_query, Metric Views는 이론·예제 중심으로 완료했다. 시험 예정일은 2027-01-09이다.
+**현재 4일차 Structured Streaming (Study Kit M01) 진행 중:** Batch/Streaming, Micro-batch, Trigger(`processingTime`, `availableNow`, `once`, 기본값), 쿼리 종료 방식 및 증분 처리 개념을 학습했고 확인 문제 2/2 정답. 다음은 Checkpoint와 Output Mode, 이후 Watermark, 상태 관리, foreachBatch, UDF, Lakeflow SDP/AUTO CDC, 의존성 관리 및 테스트이다. 3일차 실습과 이론 평가(8/8)는 완료했다. 시험 예정일은 2027-01-09이다.
 
 ## 학습 기준 (2026-12-28 확정)
 
